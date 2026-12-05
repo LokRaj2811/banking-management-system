@@ -1,0 +1,177 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking Management System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <h2>Banking Management System</h2>
+        <span>Customer Portal</span>
+    </header>
+
+    <main class="container">
+
+        <!-- CUSTOMER REGISTRATION -->
+        <section class="card">
+            <h2>Customer Registration</h2>
+            <p>Register and manage banking customers.</p>
+
+            <form id="customerForm">
+                <div class="form-group">
+                    <label for="name">Customer Name</label>
+                    <input type="text" id="name"
+                           placeholder="Enter customer name"
+                           minlength="2" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email"
+                           placeholder="Enter email address" required>
+                </div>
+
+                <button type="submit" id="submitBtn">
+                    Register Customer
+                </button>
+
+                <button type="button" id="cancelBtn" hidden>
+                    Cancel Edit
+                </button>
+            </form>
+
+            <p id="message" aria-live="polite"></p>
+        </section>
+
+        <!-- CUSTOMER LIST -->
+        <section class="card">
+            <h2>Registered Customers</h2>
+            <p>View, edit and delete customers.</p>
+
+            <button type="button" id="viewCustomersBtn">
+                View Customers
+            </button>
+
+            <div id="customerList">
+                <p>No customers loaded yet.</p>
+            </div>
+        </section>
+
+        <!-- CREATE BANK ACCOUNT -->
+        <section class="card">
+            <h2>Open Bank Account</h2>
+            <p>Create a savings or current account.</p>
+
+            <form id="accountForm">
+
+                <div class="form-group">
+                    <label for="accountCustomer">
+                        Select Customer
+                    </label>
+                    <select id="accountCustomer" required>
+                        <option value="">Select a customer</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="accountType">Account Type</label>
+                    <select id="accountType" required>
+                        <option value="Savings">Savings</option>
+                        <option value="Current">Current</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="openingBalance">
+                        Opening Balance
+                    </label>
+                    <input type="number" id="openingBalance"
+                           min="0" step="0.01" value="0" required>
+                </div>
+
+                <button type="submit">Create Account</button>
+            </form>
+
+            <p id="accountMessage" aria-live="polite"></p>
+        </section>
+
+        <!-- BANK ACCOUNTS -->
+        <section class="card">
+            <h2>Bank Accounts</h2>
+            <p>View all registered bank accounts and balances.</p>
+
+            <button type="button" id="viewAccountsBtn">
+                View Accounts
+            </button>
+
+            <div id="accountList">
+                <p>No accounts loaded yet.</p>
+            </div>
+        </section>
+
+        <!-- DEPOSIT AND WITHDRAWAL -->
+        <section class="card">
+            <h2>Deposit / Withdrawal</h2>
+            <p>Deposit money or withdraw money from an account.</p>
+
+            <form id="transactionForm">
+
+                <div class="form-group">
+                    <label for="transactionAccount">
+                        Select Account
+                    </label>
+                    <select id="transactionAccount" required>
+                        <option value="">Select an account</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="transactionAmount">
+                        Transaction Amount
+                    </label>
+                    <input type="number" id="transactionAmount"
+                           min="0.01" step="0.01"
+                           placeholder="Enter amount" required>
+                </div>
+
+                <button type="button" id="depositBtn">
+                    Deposit
+                </button>
+
+                <button type="button" id="withdrawBtn">
+                    Withdraw
+                </button>
+            </form>
+
+            <p id="transactionMessage" aria-live="polite"></p>
+        </section>
+
+        <!-- TRANSACTION HISTORY -->
+        <section class="card">
+            <h2>Transaction History</h2>
+            <p>View deposits and withdrawals for an account.</p>
+
+            <button type="button" id="historyBtn">
+                View Transaction History
+            </button>
+
+            <div id="transactionList">
+                <p>No transactions loaded yet.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Banking Management System | Full Stack Python Learning Project</p>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
